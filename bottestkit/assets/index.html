@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotTestKit Lab</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><main>
+<header><div class="brand"><div class="mark">B</div><div><h1>BotTestKit <span>Lab</span></h1><p>Local webhook testing, without the guesswork.</p></div></div><div class="badge">● LOCAL ONLY</div></header>
+<section class="hero"><div><div class="eyebrow">EVENT TESTING WORKSPACE</div><h2>Break things.<br>Before users do.</h2><p>Replay synthetic events, reproduce duplicates, inspect failures and make handler behavior predictable.</p></div><div class="stat"><strong>03</strong><small>built-in<br>scenario packs</small></div></section>
+<div class="steps"><div><b>01</b> Pick a scenario</div><div><b>02</b> Edit the inputs</div><div><b>03</b> Run and inspect</div></div>
+<div class="grid"><section class="panel"><div class="panel-head"><div><h3>Scenario editor</h3><p>Use fictional data only.</p></div><select id="preset" aria-label="Example scenario"><option value="telegram">Telegram</option><option value="max">MAX</option><option value="custom">Generic webhook</option></select></div>
+<div class="field"><label for="scenario">Scenario JSON</label><textarea id="scenario" spellcheck="false" aria-label="Scenario JSON"></textarea></div>
+<div class="actions"><button id="reset" class="secondary">Reset example</button><button id="download" class="secondary">Export scenario</button></div></section>
+<section class="panel"><div class="panel-head"><div><h3>Test runner</h3><p>Each run processes events in order.</p></div></div>
+<label for="mode">Target</label><select id="mode"><option value="demo">Built-in demo handler</option><option value="local">My local HTTP webhook</option></select>
+<div id="urlbox" hidden><label for="url">Loopback URL</label><input id="url" type="url" value="http://127.0.0.1:8765/webhook"></div>
+<p class="notice">For your own webhook, use a test instance with outbound integrations disabled. Never run synthetic events on your live bot.</p>
+<button id="run" class="primary">▶ Run tests</button>
+<div aria-live="polite" id="status" class="status">Ready to run</div>
+<div class="counts"><div><small>PASSED</small><strong id="passed">—</strong></div><div><small>FAILED</small><strong id="failed">—</strong></div></div>
+<div id="results" class="results"></div><button id="report" class="secondary" disabled>Export report</button></section></div>
+<footer>v0.2.0 · No external dependencies · No credentials needed · Synthetic test data</footer>
+</main></body></html>
