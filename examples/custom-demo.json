@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "platform": "custom",
+  "steps": [
+    {
+      "name": "new event",
+      "payload": {
+        "id": "demo-001",
+        "type": "task.created",
+        "data": {
+          "title": "Sample task"
+        }
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "event": "task.created",
+          "custom_count": 1
+        }
+      }
+    },
+    {
+      "name": "duplicate event",
+      "payload": {
+        "id": "demo-001",
+        "type": "task.created",
+        "data": {
+          "title": "Sample task"
+        }
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "custom_count": 1
+        }
+      }
+    },
+    {
+      "name": "edited event",
+      "payload": {
+        "id": "demo-002",
+        "type": "task.updated",
+        "data": {}
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "custom_count": 2
+        }
+      }
+    },
+    {
+      "name": "malformed event",
+      "payload": {
+        "type": "task.created"
+      },
+      "expect": {
+        "status": 400,
+        "json": {}
+      }
+    },
+    {
+      "name": "unknown event",
+      "payload": {
+        "ping": true
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "event": "ignored"
+        }
+      }
+    }
+  ]
+}

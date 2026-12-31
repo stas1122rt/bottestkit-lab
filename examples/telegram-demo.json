@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "platform": "telegram",
+  "steps": [
+    {
+      "name": "start",
+      "payload": {
+        "update_id": 101,
+        "message": {
+          "message_id": 1,
+          "date": 1800000001,
+          "from": {
+            "id": 1001,
+            "is_bot": false,
+            "first_name": "Test User"
+          },
+          "chat": {
+            "id": 1001,
+            "type": "private",
+            "first_name": "Test User"
+          },
+          "text": "/start",
+          "entities": [
+            {
+              "type": "bot_command",
+              "offset": 0,
+              "length": 6
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "event": "start"
+        }
+      }
+    },
+    {
+      "name": "unicode message",
+      "payload": {
+        "update_id": 102,
+        "message": {
+          "message_id": 2,
+          "date": 1800000002,
+          "from": {
+            "id": 1001,
+            "is_bot": false,
+            "first_name": "Test User"
+          },
+          "chat": {
+            "id": 1001,
+            "type": "private",
+            "first_name": "Test User"
+          },
+          "text": "Hello! Привет! 👋"
+        }
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "event": "message",
+          "message_count": 1
+        }
+      }
+    },
+    {
+      "name": "duplicate message",
+      "payload": {
+        "update_id": 102,
+        "message": {
+          "message_id": 2,
+          "date": 1800000002,
+          "from": {
+            "id": 1001,
+            "is_bot": false,
+            "first_name": "Test User"
+          },
+          "chat": {
+            "id": 1001,
+            "type": "private",
+            "first_name": "Test User"
+          },
+          "text": "Hello! Привет! 👋"
+        }
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "message_count": 1
+        }
+      }
+    },
+    {
+      "name": "callback",
+      "payload": {
+        "update_id": 103,
+        "callback_query": {
+          "id": "test-callback-001",
+          "from": {
+            "id": 1001,
+            "is_bot": false,
+            "first_name": "Test User"
+          },
+          "chat_instance": "test-chat",
+          "data": "menu",
+          "message": {
+            "message_id": 3,
+            "date": 1800000003,
+            "from": {
+              "id": 2001,
+              "is_bot": true,
+              "first_name": "Test Bot",
+              "username": "sample_test_bot"
+            },
+            "chat": {
+              "id": 1001,
+              "type": "private",
+              "first_name": "Test User"
+            },
+            "text": "Choose"
+          }
+        }
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "callback_count": 1
+        }
+      }
+    },
+    {
+      "name": "same callback, different delivery id",
+      "payload": {
+        "update_id": 104,
+        "callback_query": {
+          "id": "test-callback-001",
+          "from": {
+            "id": 1001,
+            "is_bot": false,
+            "first_name": "Test User"
+          },
+          "chat_instance": "test-chat",
+          "data": "menu",
+          "message": {
+            "message_id": 3,
+            "date": 1800000003,
+            "from": {
+              "id": 2001,
+              "is_bot": true,
+              "first_name": "Test Bot",
+              "username": "sample_test_bot"
+            },
+            "chat": {
+              "id": 1001,
+              "type": "private",
+              "first_name": "Test User"
+            },
+            "text": "Choose"
+          }
+        }
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "callback_count": 1
+        }
+      }
+    },
+    {
+      "name": "malformed callback",
+      "payload": {
+        "update_id": 105,
+        "callback_query": {}
+      },
+      "expect": {
+        "status": 400,
+        "json": {}
+      }
+    },
+    {
+      "name": "unknown update",
+      "payload": {
+        "update_id": 106
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "event": "ignored"
+        }
+      }
+    }
+  ]
+}

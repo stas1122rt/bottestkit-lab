@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "platform": "max",
+  "steps": [
+    {
+      "name": "bot started",
+      "payload": {
+        "update_type": "bot_started",
+        "timestamp": 1800000000000,
+        "chat_id": 1001,
+        "user": {
+          "user_id": 1001,
+          "first_name": "Test User",
+          "is_bot": false
+        },
+        "payload": "sample",
+        "user_locale": "en"
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "event": "start"
+        }
+      }
+    },
+    {
+      "name": "message created",
+      "payload": {
+        "update_type": "message_created",
+        "timestamp": 1800000000001,
+        "message": {
+          "sender": {
+            "user_id": 1001,
+            "first_name": "Test User",
+            "is_bot": false
+          },
+          "recipient": {
+            "chat_id": 1001,
+            "chat_type": "dialog",
+            "user_id": 1001
+          },
+          "timestamp": 1800000000001,
+          "body": {
+            "mid": "test-mid-1",
+            "seq": 1,
+            "text": "Hello"
+          }
+        },
+        "user_locale": "en"
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "event": "message"
+        }
+      }
+    },
+    {
+      "name": "duplicate message",
+      "payload": {
+        "update_type": "message_created",
+        "timestamp": 1800000000001,
+        "message": {
+          "sender": {
+            "user_id": 1001,
+            "first_name": "Test User",
+            "is_bot": false
+          },
+          "recipient": {
+            "chat_id": 1001,
+            "chat_type": "dialog",
+            "user_id": 1001
+          },
+          "timestamp": 1800000000001,
+          "body": {
+            "mid": "test-mid-1",
+            "seq": 1,
+            "text": "Hello"
+          }
+        },
+        "user_locale": "en"
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "message_count": 1
+        }
+      }
+    },
+    {
+      "name": "callback",
+      "payload": {
+        "update_type": "message_callback",
+        "timestamp": 1800000000002,
+        "callback": {
+          "timestamp": 1800000000002,
+          "callback_id": "test-callback-001",
+          "payload": "menu",
+          "user": {
+            "user_id": 1001,
+            "first_name": "Test User",
+            "is_bot": false
+          }
+        },
+        "message": {
+          "sender": {
+            "user_id": 2001,
+            "first_name": "Test Bot",
+            "is_bot": true
+          },
+          "recipient": {
+            "chat_id": 1001,
+            "chat_type": "dialog",
+            "user_id": 1001
+          },
+          "timestamp": 1800000000002,
+          "body": {
+            "mid": "test-mid-2",
+            "seq": 2,
+            "text": "Choose"
+          }
+        },
+        "user_locale": "en"
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "callback_count": 1
+        }
+      }
+    },
+    {
+      "name": "duplicate callback",
+      "payload": {
+        "update_type": "message_callback",
+        "timestamp": 1800000000002,
+        "callback": {
+          "timestamp": 1800000000002,
+          "callback_id": "test-callback-001",
+          "payload": "menu",
+          "user": {
+            "user_id": 1001,
+            "first_name": "Test User",
+            "is_bot": false
+          }
+        },
+        "message": {
+          "sender": {
+            "user_id": 2001,
+            "first_name": "Test Bot",
+            "is_bot": true
+          },
+          "recipient": {
+            "chat_id": 1001,
+            "chat_type": "dialog",
+            "user_id": 1001
+          },
+          "timestamp": 1800000000002,
+          "body": {
+            "mid": "test-mid-2",
+            "seq": 2,
+            "text": "Choose"
+          }
+        },
+        "user_locale": "en"
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "callback_count": 1
+        }
+      }
+    },
+    {
+      "name": "malformed callback",
+      "payload": {
+        "update_type": "message_callback",
+        "callback": {}
+      },
+      "expect": {
+        "status": 400,
+        "json": {}
+      }
+    },
+    {
+      "name": "unknown update",
+      "payload": {
+        "update_type": "example_unknown",
+        "timestamp": 1800000000003
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "event": "ignored"
+        }
+      }
+    }
+  ]
+}
